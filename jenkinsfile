@@ -1,0 +1,27 @@
+pipeline{
+agent any 
+
+   stage {
+        stage('Check Python Version'){
+            steps{
+                  bat 'python --version'
+         }
+      }
+       stage('Install Dependencies'){
+          steps {
+               bat 'pip install -r 
+       requirements.txt'
+        }
+     }
+      stage('Run Tests'){
+         steps{
+            bat 'pytest'
+      }
+    }
+      stage('Run Application'){
+         steps{
+            bat 'python app.py'
+         }        
+      }
+   }
+}
